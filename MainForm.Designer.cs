@@ -30,6 +30,7 @@ partial class MainForm
     private System.Windows.Forms.Label lblDates;
     private System.Windows.Forms.Button btnSaveNote;
     private System.Windows.Forms.Button btnExport;
+    private System.Windows.Forms.CheckBox chkAutoSave;
 
     private System.Windows.Forms.StatusStrip statusStrip;
     private System.Windows.Forms.ToolStripStatusLabel lblStatus;
@@ -70,6 +71,7 @@ partial class MainForm
         this.lblDates = new System.Windows.Forms.Label();
         this.btnSaveNote = new System.Windows.Forms.Button();
         this.btnExport = new System.Windows.Forms.Button();
+        this.chkAutoSave = new System.Windows.Forms.CheckBox();
         this.statusStrip = new System.Windows.Forms.StatusStrip();
         this.lblStatus = new System.Windows.Forms.ToolStripStatusLabel();
         this.lblCount = new System.Windows.Forms.ToolStripStatusLabel();
@@ -280,6 +282,19 @@ partial class MainForm
         this.btnExport.UseVisualStyleBackColor = true;
         this.btnExport.Click += new System.EventHandler(this.btnExport_Click);
         //
+        // chkAutoSave
+        //
+        this.chkAutoSave.AutoSize = true;
+        this.chkAutoSave.Checked = true;
+        this.chkAutoSave.CheckState = System.Windows.Forms.CheckState.Checked;
+        this.chkAutoSave.Location = new System.Drawing.Point(632, 536);
+        this.chkAutoSave.Name = "chkAutoSave";
+        this.chkAutoSave.Size = new System.Drawing.Size(212, 19);
+        this.chkAutoSave.TabIndex = 20;
+        this.chkAutoSave.Text = "Her işlemden sonra otomatik kaydet";
+        this.chkAutoSave.UseVisualStyleBackColor = true;
+        this.chkAutoSave.CheckedChanged += new System.EventHandler(this.chkAutoSave_CheckedChanged);
+        //
         // statusStrip
         //
         this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -309,6 +324,7 @@ partial class MainForm
         this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         this.ClientSize = new System.Drawing.Size(960, 590);
+        this.Controls.Add(this.chkAutoSave);
         this.Controls.Add(this.btnExport);
         this.Controls.Add(this.btnSaveNote);
         this.Controls.Add(this.lblDates);

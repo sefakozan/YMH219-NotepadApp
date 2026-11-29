@@ -97,7 +97,18 @@ public partial class MainForm : Form
         _fileDirty = true;
         RefreshCategories();
         RefreshList();
-        SetStatus(message + " Dosyaya yazmak için Ctrl+S.");
+
+        if (chkAutoSave.Checked)
+        {
+            if (SaveToFile())
+            {
+                SetStatus(message + " Otomatik kaydedildi.");
+            }
+        }
+        else
+        {
+            SetStatus(message + " Dosyaya yazmak için Ctrl+S.");
+        }
     }
 
     // ------------------------------------------------------------------
@@ -438,6 +449,14 @@ public partial class MainForm : Form
         if (!_updatingUi)
         {
             RefreshList();
+        }
+    }
+
+    private void chkAutoSave_CheckedChanged(object? sender, EventArgs e)
+    {
+        if (chkAutoSave.Checked && _fileDirty)
+        {
+            SaveToFile();
         }
     }
 
