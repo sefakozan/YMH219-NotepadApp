@@ -1,0 +1,243 @@
+namespace YMH219_NotepadApp;
+
+partial class MainForm
+{
+    private System.ComponentModel.IContainer components = null;
+
+    private System.Windows.Forms.MenuStrip menuStrip;
+    private System.Windows.Forms.ToolStripMenuItem mnuFile;
+    private System.Windows.Forms.ToolStripMenuItem mnuNew;
+    private System.Windows.Forms.ToolStripMenuItem mnuSaveFile;
+    private System.Windows.Forms.ToolStripMenuItem mnuReload;
+    private System.Windows.Forms.ToolStripSeparator mnuSeparator2;
+    private System.Windows.Forms.ToolStripMenuItem mnuExit;
+
+    private System.Windows.Forms.ListBox lstNotes;
+    private System.Windows.Forms.Button btnNew;
+    private System.Windows.Forms.Button btnDelete;
+
+    private System.Windows.Forms.Label lblTitle;
+    private System.Windows.Forms.TextBox txtTitle;
+    private System.Windows.Forms.RichTextBox rtbContent;
+    private System.Windows.Forms.Label lblDates;
+    private System.Windows.Forms.Button btnSaveNote;
+
+    private System.Windows.Forms.StatusStrip statusStrip;
+    private System.Windows.Forms.ToolStripStatusLabel lblStatus;
+    private System.Windows.Forms.ToolStripStatusLabel lblCount;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing && (components != null))
+        {
+            components.Dispose();
+        }
+        base.Dispose(disposing);
+    }
+
+    private void InitializeComponent()
+    {
+        this.menuStrip = new System.Windows.Forms.MenuStrip();
+        this.mnuFile = new System.Windows.Forms.ToolStripMenuItem();
+        this.mnuNew = new System.Windows.Forms.ToolStripMenuItem();
+        this.mnuSaveFile = new System.Windows.Forms.ToolStripMenuItem();
+        this.mnuReload = new System.Windows.Forms.ToolStripMenuItem();
+        this.mnuSeparator2 = new System.Windows.Forms.ToolStripSeparator();
+        this.mnuExit = new System.Windows.Forms.ToolStripMenuItem();
+        this.lstNotes = new System.Windows.Forms.ListBox();
+        this.btnNew = new System.Windows.Forms.Button();
+        this.btnDelete = new System.Windows.Forms.Button();
+        this.lblTitle = new System.Windows.Forms.Label();
+        this.txtTitle = new System.Windows.Forms.TextBox();
+        this.rtbContent = new System.Windows.Forms.RichTextBox();
+        this.lblDates = new System.Windows.Forms.Label();
+        this.btnSaveNote = new System.Windows.Forms.Button();
+        this.statusStrip = new System.Windows.Forms.StatusStrip();
+        this.lblStatus = new System.Windows.Forms.ToolStripStatusLabel();
+        this.lblCount = new System.Windows.Forms.ToolStripStatusLabel();
+        this.menuStrip.SuspendLayout();
+        this.statusStrip.SuspendLayout();
+        this.SuspendLayout();
+        //
+        // menuStrip
+        //
+        this.menuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.mnuFile,
+        });
+        this.menuStrip.Location = new System.Drawing.Point(0, 0);
+        this.menuStrip.Name = "menuStrip";
+        this.menuStrip.Size = new System.Drawing.Size(960, 24);
+        this.menuStrip.TabIndex = 0;
+        //
+        // mnuFile
+        //
+        this.mnuFile.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.mnuNew,
+            this.mnuSaveFile,
+            this.mnuReload,
+            this.mnuSeparator2,
+            this.mnuExit
+        });
+        this.mnuFile.Name = "mnuFile";
+        this.mnuFile.Text = "&Dosya";
+        //
+        // mnuNew
+        //
+        this.mnuNew.Name = "mnuNew";
+        this.mnuNew.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.N)));
+        this.mnuNew.Text = "Yeni Not";
+        this.mnuNew.Click += new System.EventHandler(this.btnNew_Click);
+        //
+        // mnuSaveFile
+        //
+        this.mnuSaveFile.Name = "mnuSaveFile";
+        this.mnuSaveFile.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.S)));
+        this.mnuSaveFile.Text = "Dosyaya Kaydet";
+        this.mnuSaveFile.Click += new System.EventHandler(this.mnuSaveFile_Click);
+        //
+        // mnuReload
+        //
+        this.mnuReload.Name = "mnuReload";
+        this.mnuReload.Text = "Dosyadan Yeniden Yükle";
+        this.mnuReload.Click += new System.EventHandler(this.mnuReload_Click);
+        //
+        // mnuExit
+        //
+        this.mnuExit.Name = "mnuExit";
+        this.mnuExit.Text = "Çıkış";
+        this.mnuExit.Click += new System.EventHandler(this.mnuExit_Click);
+        //
+        // lstNotes
+        //
+        this.lstNotes.Font = new System.Drawing.Font("Segoe UI", 10F);
+        this.lstNotes.IntegralHeight = false;
+        this.lstNotes.ItemHeight = 17;
+        this.lstNotes.Location = new System.Drawing.Point(12, 36);
+        this.lstNotes.Size = new System.Drawing.Size(280, 484);
+        this.lstNotes.Name = "lstNotes";
+        this.lstNotes.TabIndex = 5;
+        this.lstNotes.SelectedIndexChanged += new System.EventHandler(this.lstNotes_SelectedIndexChanged);
+        //
+        // btnNew
+        //
+        this.btnNew.Location = new System.Drawing.Point(12, 528);
+        this.btnNew.Name = "btnNew";
+        this.btnNew.Size = new System.Drawing.Size(136, 32);
+        this.btnNew.TabIndex = 6;
+        this.btnNew.Text = "Yeni Not";
+        this.btnNew.UseVisualStyleBackColor = true;
+        this.btnNew.Click += new System.EventHandler(this.btnNew_Click);
+        //
+        // btnDelete
+        //
+        this.btnDelete.Location = new System.Drawing.Point(156, 528);
+        this.btnDelete.Name = "btnDelete";
+        this.btnDelete.Size = new System.Drawing.Size(136, 32);
+        this.btnDelete.TabIndex = 7;
+        this.btnDelete.Text = "Notu Sil";
+        this.btnDelete.UseVisualStyleBackColor = true;
+        this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+        //
+        // lblTitle
+        //
+        this.lblTitle.AutoSize = true;
+        this.lblTitle.Location = new System.Drawing.Point(308, 36);
+        this.lblTitle.Name = "lblTitle";
+        this.lblTitle.Size = new System.Drawing.Size(42, 15);
+        this.lblTitle.TabIndex = 8;
+        this.lblTitle.Text = "Başlık:";
+        //
+        // txtTitle
+        //
+        this.txtTitle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+        this.txtTitle.Location = new System.Drawing.Point(308, 56);
+        this.txtTitle.MaxLength = 120;
+        this.txtTitle.Name = "txtTitle";
+        this.txtTitle.Size = new System.Drawing.Size(640, 25);
+        this.txtTitle.TabIndex = 9;
+        this.txtTitle.TextChanged += new System.EventHandler(this.Editor_TextChanged);
+        //
+        // rtbContent
+        //
+        this.rtbContent.AcceptsTab = true;
+        this.rtbContent.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+        this.rtbContent.Location = new System.Drawing.Point(308, 88);
+        this.rtbContent.Size = new System.Drawing.Size(640, 408);
+        this.rtbContent.Name = "rtbContent";
+        this.rtbContent.TabIndex = 16;
+        this.rtbContent.Text = "";
+        this.rtbContent.TextChanged += new System.EventHandler(this.Editor_TextChanged);
+        //
+        // lblDates
+        //
+        this.lblDates.ForeColor = System.Drawing.Color.DimGray;
+        this.lblDates.Location = new System.Drawing.Point(308, 502);
+        this.lblDates.Name = "lblDates";
+        this.lblDates.Size = new System.Drawing.Size(640, 20);
+        this.lblDates.TabIndex = 17;
+        this.lblDates.Text = "Yeni not";
+        //
+        // btnSaveNote
+        //
+        this.btnSaveNote.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+        this.btnSaveNote.Location = new System.Drawing.Point(308, 528);
+        this.btnSaveNote.Name = "btnSaveNote";
+        this.btnSaveNote.Size = new System.Drawing.Size(150, 32);
+        this.btnSaveNote.TabIndex = 18;
+        this.btnSaveNote.Text = "Notu Kaydet";
+        this.btnSaveNote.UseVisualStyleBackColor = true;
+        this.btnSaveNote.Click += new System.EventHandler(this.btnSaveNote_Click);
+        //
+        // statusStrip
+        //
+        this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.lblStatus,
+            this.lblCount
+        });
+        this.statusStrip.Location = new System.Drawing.Point(0, 568);
+        this.statusStrip.Name = "statusStrip";
+        this.statusStrip.Size = new System.Drawing.Size(960, 22);
+        this.statusStrip.SizingGrip = false;
+        this.statusStrip.TabIndex = 21;
+        //
+        // lblStatus
+        //
+        this.lblStatus.Name = "lblStatus";
+        this.lblStatus.Spring = true;
+        this.lblStatus.Text = "Hazır";
+        this.lblStatus.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        //
+        // lblCount
+        //
+        this.lblCount.Name = "lblCount";
+        this.lblCount.Text = "0 not";
+        //
+        // MainForm
+        //
+        this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+        this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+        this.ClientSize = new System.Drawing.Size(960, 590);
+        this.Controls.Add(this.btnSaveNote);
+        this.Controls.Add(this.lblDates);
+        this.Controls.Add(this.rtbContent);
+        this.Controls.Add(this.txtTitle);
+        this.Controls.Add(this.lblTitle);
+        this.Controls.Add(this.btnDelete);
+        this.Controls.Add(this.btnNew);
+        this.Controls.Add(this.lstNotes);
+        this.Controls.Add(this.statusStrip);
+        this.Controls.Add(this.menuStrip);
+        this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+        this.MainMenuStrip = this.menuStrip;
+        this.MaximizeBox = false;
+        this.Name = "MainForm";
+        this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+        this.Text = "YMH219 · Not Defteri";
+        this.menuStrip.ResumeLayout(false);
+        this.menuStrip.PerformLayout();
+        this.statusStrip.ResumeLayout(false);
+        this.statusStrip.PerformLayout();
+        this.ResumeLayout(false);
+        this.PerformLayout();
+    }
+}
