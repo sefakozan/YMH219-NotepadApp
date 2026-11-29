@@ -94,9 +94,9 @@ Notlar şu dosyada saklanır:
 
 ## Ekran Görüntüleri
 
-| Not listesi ve düzenleme | Biçimlendirme ve kategori |
-|---|---|
-| ![Not listesi](screenshots/notlar.png) | ![Biçimlendirme](screenshots/bicimlendirme.png) |
+| Not defteri ekranı |
+|---|
+| ![Not defteri ekranı](screenshots/notepad.png) |
 
 ## Bilinen Sınırlamalar / Geliştirme Notları
 
