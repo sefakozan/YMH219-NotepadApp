@@ -224,7 +224,7 @@ public partial class MainForm : Form
     /// <summary>Not listesini yeniden doldurur ve açık notu seçili tutar.</summary>
     private void RefreshList()
     {
-        List<Note> visible = _manager.GetSorted().ToList();
+        List<Note> visible = _manager.Search(txtSearch.Text).ToList();
 
         _updatingUi = true;
         try
@@ -244,7 +244,9 @@ public partial class MainForm : Form
             _updatingUi = false;
         }
 
-        lblCount.Text = $"{visible.Count} not";
+        lblCount.Text = visible.Count == _manager.Notes.Count
+            ? $"{visible.Count} not"
+            : $"{visible.Count} / {_manager.Notes.Count} not";
     }
 
     private void SelectInList(Note? note)
@@ -376,6 +378,11 @@ public partial class MainForm : Form
             MessageBox.Show(this, "Dosya yazılamadı: " + ex.Message, "Dışa Aktarma Hatası",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
+    }
+
+    private void txtSearch_TextChanged(object? sender, EventArgs e)
+    {
+        RefreshList();
     }
 
     // ------------------------------------------------------------------

@@ -44,8 +44,16 @@ public class NoteManager
 
     public bool Delete(Note note) => _notes.Remove(note);
 
-    /// <summary>Notları son düzenlenen en üstte olacak şekilde döndürür.</summary>
-    public IEnumerable<Note> GetSorted() => _notes.OrderByDescending(n => n.UpdatedAt);
+    /// <summary>
+    /// Başlığında veya içeriğinde <paramref name="query"/> geçen notları,
+    /// son düzenlenen en üstte olacak şekilde döndürür.
+    /// </summary>
+    public IEnumerable<Note> Search(string? query)
+    {
+        return _notes
+            .Where(n => n.Matches(query))
+            .OrderByDescending(n => n.UpdatedAt);
+    }
 
     private static void ValidateTitle(string title)
     {

@@ -31,6 +31,22 @@ public class Note
 
     public DateTime UpdatedAt { get; set; } = DateTime.Now;
 
+    /// <summary>
+    /// Başlık veya içerik verilen ifadeyi içeriyorsa true döner (büyük/küçük harf duyarsız).
+    /// Boş ifade her notla eşleşir.
+    /// </summary>
+    public bool Matches(string? query)
+    {
+        if (string.IsNullOrWhiteSpace(query))
+        {
+            return true;
+        }
+
+        string q = query.Trim();
+        return Title.Contains(q, StringComparison.CurrentCultureIgnoreCase)
+            || Content.Contains(q, StringComparison.CurrentCultureIgnoreCase);
+    }
+
     /// <summary>ListBox'ta notun başlığı görünür.</summary>
     public override string ToString() => string.IsNullOrWhiteSpace(Title) ? "(başlıksız)" : Title;
 }

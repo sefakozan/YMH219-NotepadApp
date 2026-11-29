@@ -14,6 +14,8 @@ partial class MainForm
     private System.Windows.Forms.ToolStripSeparator mnuSeparator2;
     private System.Windows.Forms.ToolStripMenuItem mnuExit;
 
+    private System.Windows.Forms.Label lblSearch;
+    private System.Windows.Forms.TextBox txtSearch;
     private System.Windows.Forms.ListBox lstNotes;
     private System.Windows.Forms.Button btnNew;
     private System.Windows.Forms.Button btnDelete;
@@ -49,6 +51,8 @@ partial class MainForm
         this.mnuExport = new System.Windows.Forms.ToolStripMenuItem();
         this.mnuSeparator2 = new System.Windows.Forms.ToolStripSeparator();
         this.mnuExit = new System.Windows.Forms.ToolStripMenuItem();
+        this.lblSearch = new System.Windows.Forms.Label();
+        this.txtSearch = new System.Windows.Forms.TextBox();
         this.lstNotes = new System.Windows.Forms.ListBox();
         this.btnNew = new System.Windows.Forms.Button();
         this.btnDelete = new System.Windows.Forms.Button();
@@ -122,13 +126,31 @@ partial class MainForm
         this.mnuExit.Text = "Çıkış";
         this.mnuExit.Click += new System.EventHandler(this.mnuExit_Click);
         //
+        // lblSearch
+        //
+        this.lblSearch.AutoSize = true;
+        this.lblSearch.Location = new System.Drawing.Point(12, 36);
+        this.lblSearch.Name = "lblSearch";
+        this.lblSearch.Size = new System.Drawing.Size(122, 15);
+        this.lblSearch.TabIndex = 1;
+        this.lblSearch.Text = "Ara (başlık / içerik):";
+        //
+        // txtSearch
+        //
+        this.txtSearch.Location = new System.Drawing.Point(12, 56);
+        this.txtSearch.Name = "txtSearch";
+        this.txtSearch.PlaceholderText = "Aranacak ifade...";
+        this.txtSearch.Size = new System.Drawing.Size(280, 23);
+        this.txtSearch.TabIndex = 2;
+        this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
+        //
         // lstNotes
         //
         this.lstNotes.Font = new System.Drawing.Font("Segoe UI", 10F);
         this.lstNotes.IntegralHeight = false;
         this.lstNotes.ItemHeight = 17;
-        this.lstNotes.Location = new System.Drawing.Point(12, 36);
-        this.lstNotes.Size = new System.Drawing.Size(280, 484);
+        this.lstNotes.Location = new System.Drawing.Point(12, 88);
+        this.lstNotes.Size = new System.Drawing.Size(280, 432);
         this.lstNotes.Name = "lstNotes";
         this.lstNotes.TabIndex = 5;
         this.lstNotes.SelectedIndexChanged += new System.EventHandler(this.lstNotes_SelectedIndexChanged);
@@ -251,6 +273,8 @@ partial class MainForm
         this.Controls.Add(this.btnDelete);
         this.Controls.Add(this.btnNew);
         this.Controls.Add(this.lstNotes);
+        this.Controls.Add(this.txtSearch);
+        this.Controls.Add(this.lblSearch);
         this.Controls.Add(this.statusStrip);
         this.Controls.Add(this.menuStrip);
         this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
