@@ -18,17 +18,18 @@ public class NoteManager
         _notes.AddRange(notes);
     }
 
-    public Note Add(string title, string content)
+    public Note Add(string title, string content, string? category = null)
     {
         ValidateTitle(title);
 
         var note = new Note(title.Trim(), content);
+        note.Category = NormalizeCategory(category);
         _notes.Add(note);
         return note;
     }
 
     /// <summary>Notun alanlarını değiştirir ve düzenleme tarihini günceller.</summary>
-    public void Update(Note note, string title, string content)
+    public void Update(Note note, string title, string content, string? category = null)
     {
         ArgumentNullException.ThrowIfNull(note);
         if (!_notes.Contains(note))
@@ -39,6 +40,7 @@ public class NoteManager
 
         note.Title = title.Trim();
         note.Content = content;
+        note.Category = NormalizeCategory(category);
         note.UpdatedAt = DateTime.Now;
     }
 
@@ -48,11 +50,25 @@ public class NoteManager
     /// Başlığında veya içeriğinde <paramref name="query"/> geçen notları,
     /// son düzenlenen en üstte olacak şekilde döndürür.
     /// </summary>
-    public IEnumerable<Note> Search(string? query)
+    /// <param name="category">null ise tüm kategoriler listelenir.</param>
+    public IEnumerable<Note> Search(string? query, string? category = null)
     {
         return _notes
             .Where(n => n.Matches(query))
+            .Where(n => category == null
+                || string.Equals(n.Category, category, StringComparison.CurrentCultureIgnoreCase))
             .OrderByDescending(n => n.UpdatedAt);
+    }
+
+    /// <summary>Notlarda kullanılan kategorilerin alfabetik ve tekrarsız listesi.</summary>
+    public IReadOnlyList<string> GetCategories()
+    {
+        return _notes
+            .Select(n => n.Category)
+            .Where(c => !string.IsNullOrWhiteSpace(c))
+            .Distinct(StringComparer.CurrentCultureIgnoreCase)
+            .OrderBy(c => c, StringComparer.CurrentCulture)
+            .ToList();
     }
 
     private static void ValidateTitle(string title)
@@ -61,5 +77,10 @@ public class NoteManager
         {
             throw new ArgumentException("Not başlığı boş olamaz.", nameof(title));
         }
+    }
+
+    private static string NormalizeCategory(string? category)
+    {
+        return string.IsNullOrWhiteSpace(category) ? Note.DefaultCategory : category.Trim();
     }
 }

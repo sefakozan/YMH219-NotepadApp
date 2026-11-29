@@ -6,6 +6,9 @@ namespace YMH219_NotepadApp;
 /// </summary>
 public class Note
 {
+    /// <summary>Kategori belirtilmeyen notların varsayılan kategorisi.</summary>
+    public const string DefaultCategory = "Genel";
+
     /// <summary>Parametresiz yapıcı; JSON'dan geri yükleme sırasında kullanılır.</summary>
     public Note()
     {
@@ -26,6 +29,8 @@ public class Note
 
     /// <summary>Notun düz metin içeriği (arama ve .txt dışa aktarma bu alanı kullanır).</summary>
     public string Content { get; set; } = string.Empty;
+
+    public string Category { get; set; } = DefaultCategory;
 
     public DateTime CreatedAt { get; set; } = DateTime.Now;
 

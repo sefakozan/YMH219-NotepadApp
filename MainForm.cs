@@ -10,6 +10,8 @@ namespace YMH219_NotepadApp;
 /// </summary>
 public partial class MainForm : Form
 {
+    private const string AllCategories = "(Tümü)";
+
     private readonly NoteStorage _storage;
     private readonly NoteManager _manager = new();
 
@@ -66,6 +68,7 @@ public partial class MainForm : Form
         }
 
         _fileDirty = false;
+        RefreshCategories();
         RefreshList();
     }
 
@@ -92,6 +95,7 @@ public partial class MainForm : Form
     private void AfterNotesChanged(string message)
     {
         _fileDirty = true;
+        RefreshCategories();
         RefreshList();
         SetStatus(message + " Dosyaya yazmak için Ctrl+S.");
     }
@@ -113,15 +117,16 @@ public partial class MainForm : Form
         }
 
         string content = rtbContent.Text;
+        string category = cmbCategory.Text;
         bool isNew = _current == null;
 
         if (_current == null)
         {
-            _current = _manager.Add(title, content);
+            _current = _manager.Add(title, content, category);
         }
         else
         {
-            _manager.Update(_current, title, content);
+            _manager.Update(_current, title, content, category);
         }
 
         _editorDirty = false;
@@ -166,6 +171,7 @@ public partial class MainForm : Form
         {
             _current = note;
             txtTitle.Text = note.Title;
+            cmbCategory.Text = note.Category;
             rtbContent.Text = note.Content;
         }
         finally
@@ -186,6 +192,7 @@ public partial class MainForm : Form
         {
             _current = null;
             txtTitle.Clear();
+            cmbCategory.Text = Note.DefaultCategory;
             rtbContent.Clear();
             lstNotes.ClearSelected();
         }
@@ -224,7 +231,12 @@ public partial class MainForm : Form
     /// <summary>Not listesini yeniden doldurur ve açık notu seçili tutar.</summary>
     private void RefreshList()
     {
-        List<Note> visible = _manager.Search(txtSearch.Text).ToList();
+        string? category = cmbCategoryFilter.SelectedItem as string;
+        if (category == AllCategories)
+        {
+            category = null;
+        }
+        List<Note> visible = _manager.Search(txtSearch.Text, category).ToList();
 
         _updatingUi = true;
         try
@@ -255,6 +267,42 @@ public partial class MainForm : Form
         try
         {
             lstNotes.SelectedIndex = note == null ? -1 : lstNotes.Items.IndexOf(note);
+        }
+        finally
+        {
+            _updatingUi = false;
+        }
+    }
+
+    /// <summary>Kategori filtre listesini ve düzenleme alanındaki kategori önerilerini yeniler.</summary>
+    private void RefreshCategories()
+    {
+        IReadOnlyList<string> categories = _manager.GetCategories();
+        string? selectedFilter = cmbCategoryFilter.SelectedItem as string;
+        string editorCategory = cmbCategory.Text;
+
+        _updatingUi = true;
+        try
+        {
+            cmbCategoryFilter.Items.Clear();
+            cmbCategoryFilter.Items.Add(AllCategories);
+            foreach (string category in categories)
+            {
+                cmbCategoryFilter.Items.Add(category);
+            }
+            int index = selectedFilter == null ? 0 : cmbCategoryFilter.Items.IndexOf(selectedFilter);
+            cmbCategoryFilter.SelectedIndex = index < 0 ? 0 : index;
+
+            cmbCategory.Items.Clear();
+            if (!categories.Contains(Note.DefaultCategory))
+            {
+                cmbCategory.Items.Add(Note.DefaultCategory);
+            }
+            foreach (string category in categories)
+            {
+                cmbCategory.Items.Add(category);
+            }
+            cmbCategory.Text = editorCategory;
         }
         finally
         {
@@ -383,6 +431,14 @@ public partial class MainForm : Form
     private void txtSearch_TextChanged(object? sender, EventArgs e)
     {
         RefreshList();
+    }
+
+    private void cmbCategoryFilter_SelectedIndexChanged(object? sender, EventArgs e)
+    {
+        if (!_updatingUi)
+        {
+            RefreshList();
+        }
     }
 
     // ------------------------------------------------------------------

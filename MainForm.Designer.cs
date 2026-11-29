@@ -16,12 +16,16 @@ partial class MainForm
 
     private System.Windows.Forms.Label lblSearch;
     private System.Windows.Forms.TextBox txtSearch;
+    private System.Windows.Forms.Label lblFilter;
+    private System.Windows.Forms.ComboBox cmbCategoryFilter;
     private System.Windows.Forms.ListBox lstNotes;
     private System.Windows.Forms.Button btnNew;
     private System.Windows.Forms.Button btnDelete;
 
     private System.Windows.Forms.Label lblTitle;
     private System.Windows.Forms.TextBox txtTitle;
+    private System.Windows.Forms.Label lblCategory;
+    private System.Windows.Forms.ComboBox cmbCategory;
     private System.Windows.Forms.RichTextBox rtbContent;
     private System.Windows.Forms.Label lblDates;
     private System.Windows.Forms.Button btnSaveNote;
@@ -53,11 +57,15 @@ partial class MainForm
         this.mnuExit = new System.Windows.Forms.ToolStripMenuItem();
         this.lblSearch = new System.Windows.Forms.Label();
         this.txtSearch = new System.Windows.Forms.TextBox();
+        this.lblFilter = new System.Windows.Forms.Label();
+        this.cmbCategoryFilter = new System.Windows.Forms.ComboBox();
         this.lstNotes = new System.Windows.Forms.ListBox();
         this.btnNew = new System.Windows.Forms.Button();
         this.btnDelete = new System.Windows.Forms.Button();
         this.lblTitle = new System.Windows.Forms.Label();
         this.txtTitle = new System.Windows.Forms.TextBox();
+        this.lblCategory = new System.Windows.Forms.Label();
+        this.cmbCategory = new System.Windows.Forms.ComboBox();
         this.rtbContent = new System.Windows.Forms.RichTextBox();
         this.lblDates = new System.Windows.Forms.Label();
         this.btnSaveNote = new System.Windows.Forms.Button();
@@ -144,13 +152,31 @@ partial class MainForm
         this.txtSearch.TabIndex = 2;
         this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
         //
+        // lblFilter
+        //
+        this.lblFilter.AutoSize = true;
+        this.lblFilter.Location = new System.Drawing.Point(12, 88);
+        this.lblFilter.Name = "lblFilter";
+        this.lblFilter.Size = new System.Drawing.Size(57, 15);
+        this.lblFilter.TabIndex = 3;
+        this.lblFilter.Text = "Kategori:";
+        //
+        // cmbCategoryFilter
+        //
+        this.cmbCategoryFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+        this.cmbCategoryFilter.Location = new System.Drawing.Point(12, 108);
+        this.cmbCategoryFilter.Name = "cmbCategoryFilter";
+        this.cmbCategoryFilter.Size = new System.Drawing.Size(280, 23);
+        this.cmbCategoryFilter.TabIndex = 4;
+        this.cmbCategoryFilter.SelectedIndexChanged += new System.EventHandler(this.cmbCategoryFilter_SelectedIndexChanged);
+        //
         // lstNotes
         //
         this.lstNotes.Font = new System.Drawing.Font("Segoe UI", 10F);
         this.lstNotes.IntegralHeight = false;
         this.lstNotes.ItemHeight = 17;
-        this.lstNotes.Location = new System.Drawing.Point(12, 88);
-        this.lstNotes.Size = new System.Drawing.Size(280, 432);
+        this.lstNotes.Location = new System.Drawing.Point(12, 140);
+        this.lstNotes.Size = new System.Drawing.Size(280, 380);
         this.lstNotes.Name = "lstNotes";
         this.lstNotes.TabIndex = 5;
         this.lstNotes.SelectedIndexChanged += new System.EventHandler(this.lstNotes_SelectedIndexChanged);
@@ -190,9 +216,28 @@ partial class MainForm
         this.txtTitle.Location = new System.Drawing.Point(308, 56);
         this.txtTitle.MaxLength = 120;
         this.txtTitle.Name = "txtTitle";
-        this.txtTitle.Size = new System.Drawing.Size(640, 25);
+        this.txtTitle.Size = new System.Drawing.Size(420, 25);
         this.txtTitle.TabIndex = 9;
         this.txtTitle.TextChanged += new System.EventHandler(this.Editor_TextChanged);
+        //
+        // lblCategory
+        //
+        this.lblCategory.AutoSize = true;
+        this.lblCategory.Location = new System.Drawing.Point(744, 36);
+        this.lblCategory.Name = "lblCategory";
+        this.lblCategory.Size = new System.Drawing.Size(57, 15);
+        this.lblCategory.TabIndex = 10;
+        this.lblCategory.Text = "Kategori:";
+        //
+        // cmbCategory
+        //
+        this.cmbCategory.Font = new System.Drawing.Font("Segoe UI", 10F);
+        this.cmbCategory.Location = new System.Drawing.Point(744, 56);
+        this.cmbCategory.MaxLength = 40;
+        this.cmbCategory.Name = "cmbCategory";
+        this.cmbCategory.Size = new System.Drawing.Size(204, 25);
+        this.cmbCategory.TabIndex = 11;
+        this.cmbCategory.TextChanged += new System.EventHandler(this.Editor_TextChanged);
         //
         // rtbContent
         //
@@ -268,11 +313,15 @@ partial class MainForm
         this.Controls.Add(this.btnSaveNote);
         this.Controls.Add(this.lblDates);
         this.Controls.Add(this.rtbContent);
+        this.Controls.Add(this.cmbCategory);
+        this.Controls.Add(this.lblCategory);
         this.Controls.Add(this.txtTitle);
         this.Controls.Add(this.lblTitle);
         this.Controls.Add(this.btnDelete);
         this.Controls.Add(this.btnNew);
         this.Controls.Add(this.lstNotes);
+        this.Controls.Add(this.cmbCategoryFilter);
+        this.Controls.Add(this.lblFilter);
         this.Controls.Add(this.txtSearch);
         this.Controls.Add(this.lblSearch);
         this.Controls.Add(this.statusStrip);
