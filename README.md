@@ -1,6 +1,6 @@
 # YMH219 · Not Defteri Uygulaması
 
-Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi kapsamında geliştirilmiş,
+Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi (6. Ödev) kapsamında geliştirilmiş,
 notları bilgisayarda **kalıcı olarak** saklayan bir Windows Forms not defteri uygulamasıdır.
 Notlar `System.Text.Json` ile **JSON** dosyasına serileştirilir ve uygulama her açıldığında
 otomatik olarak geri yüklenir; uygulama kapatılıp açılsa bile notlar korunur.
