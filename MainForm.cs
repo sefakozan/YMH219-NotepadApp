@@ -129,15 +129,16 @@ public partial class MainForm : Form
 
         string content = rtbContent.Text;
         string category = cmbCategory.Text;
+        string rich = rtbContent.Rtf ?? string.Empty;
         bool isNew = _current == null;
 
         if (_current == null)
         {
-            _current = _manager.Add(title, content, category);
+            _current = _manager.Add(title, content, category, rich);
         }
         else
         {
-            _manager.Update(_current, title, content, category);
+            _manager.Update(_current, title, content, category, rich);
         }
 
         _editorDirty = false;
@@ -183,7 +184,7 @@ public partial class MainForm : Form
             _current = note;
             txtTitle.Text = note.Title;
             cmbCategory.Text = note.Category;
-            rtbContent.Text = note.Content;
+            LoadContent(note);
         }
         finally
         {
@@ -195,6 +196,34 @@ public partial class MainForm : Form
         UpdateTitle();
     }
 
+    /// <summary>Notu biçimlendirmesiyle (RTF) yükler; RTF yoksa veya bozuksa düz metni gösterir.</summary>
+    private void LoadContent(Note note)
+    {
+        if (!string.IsNullOrEmpty(note.RichContent))
+        {
+            try
+            {
+                rtbContent.Rtf = note.RichContent;
+                return;
+            }
+            catch (ArgumentException)
+            {
+                // Geçersiz RTF: aşağıda düz metin gösterilir.
+            }
+        }
+
+        ResetContentBox();
+        rtbContent.Text = note.Content;
+    }
+
+    /// <summary>İçerik kutusunu temizler ve yazı biçimini varsayılana döndürür.</summary>
+    private void ResetContentBox()
+    {
+        rtbContent.Clear();
+        rtbContent.SelectionFont = rtbContent.Font;
+        rtbContent.SelectionColor = rtbContent.ForeColor;
+    }
+
     /// <summary>Düzenleme alanını yeni not yazmak için boşaltır.</summary>
     private void ClearEditor()
     {
@@ -204,7 +233,7 @@ public partial class MainForm : Form
             _current = null;
             txtTitle.Clear();
             cmbCategory.Text = Note.DefaultCategory;
-            rtbContent.Clear();
+            ResetContentBox();
             lstNotes.ClearSelected();
         }
         finally
@@ -457,6 +486,45 @@ public partial class MainForm : Form
         if (chkAutoSave.Checked && _fileDirty)
         {
             SaveToFile();
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Biçimlendirme
+    // ------------------------------------------------------------------
+
+    /// <summary>Seçili metinde verilen yazı stilini açar/kapatır.</summary>
+    private void ToggleFontStyle(FontStyle style)
+    {
+        // Seçimde birden fazla yazı tipi varsa SelectionFont null olur.
+        Font current = rtbContent.SelectionFont ?? rtbContent.Font;
+        rtbContent.SelectionFont = new Font(current, current.Style ^ style);
+        MarkFormattingChanged();
+    }
+
+    private void MarkFormattingChanged()
+    {
+        if (!_editorDirty)
+        {
+            _editorDirty = true;
+            UpdateTitle();
+        }
+        rtbContent.Focus();
+    }
+
+    private void btnBold_Click(object? sender, EventArgs e) => ToggleFontStyle(FontStyle.Bold);
+
+    private void btnItalic_Click(object? sender, EventArgs e) => ToggleFontStyle(FontStyle.Italic);
+
+    private void btnUnderline_Click(object? sender, EventArgs e) => ToggleFontStyle(FontStyle.Underline);
+
+    private void btnColor_Click(object? sender, EventArgs e)
+    {
+        using var dialog = new ColorDialog { Color = rtbContent.SelectionColor };
+        if (dialog.ShowDialog(this) == DialogResult.OK)
+        {
+            rtbContent.SelectionColor = dialog.Color;
+            MarkFormattingChanged();
         }
     }
 

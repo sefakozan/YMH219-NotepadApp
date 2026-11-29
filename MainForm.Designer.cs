@@ -13,6 +13,10 @@ partial class MainForm
     private System.Windows.Forms.ToolStripMenuItem mnuExport;
     private System.Windows.Forms.ToolStripSeparator mnuSeparator2;
     private System.Windows.Forms.ToolStripMenuItem mnuExit;
+    private System.Windows.Forms.ToolStripMenuItem mnuFormat;
+    private System.Windows.Forms.ToolStripMenuItem mnuBold;
+    private System.Windows.Forms.ToolStripMenuItem mnuItalic;
+    private System.Windows.Forms.ToolStripMenuItem mnuUnderline;
 
     private System.Windows.Forms.Label lblSearch;
     private System.Windows.Forms.TextBox txtSearch;
@@ -26,6 +30,10 @@ partial class MainForm
     private System.Windows.Forms.TextBox txtTitle;
     private System.Windows.Forms.Label lblCategory;
     private System.Windows.Forms.ComboBox cmbCategory;
+    private System.Windows.Forms.Button btnBold;
+    private System.Windows.Forms.Button btnItalic;
+    private System.Windows.Forms.Button btnUnderline;
+    private System.Windows.Forms.Button btnColor;
     private System.Windows.Forms.RichTextBox rtbContent;
     private System.Windows.Forms.Label lblDates;
     private System.Windows.Forms.Button btnSaveNote;
@@ -56,6 +64,10 @@ partial class MainForm
         this.mnuExport = new System.Windows.Forms.ToolStripMenuItem();
         this.mnuSeparator2 = new System.Windows.Forms.ToolStripSeparator();
         this.mnuExit = new System.Windows.Forms.ToolStripMenuItem();
+        this.mnuFormat = new System.Windows.Forms.ToolStripMenuItem();
+        this.mnuBold = new System.Windows.Forms.ToolStripMenuItem();
+        this.mnuItalic = new System.Windows.Forms.ToolStripMenuItem();
+        this.mnuUnderline = new System.Windows.Forms.ToolStripMenuItem();
         this.lblSearch = new System.Windows.Forms.Label();
         this.txtSearch = new System.Windows.Forms.TextBox();
         this.lblFilter = new System.Windows.Forms.Label();
@@ -67,6 +79,10 @@ partial class MainForm
         this.txtTitle = new System.Windows.Forms.TextBox();
         this.lblCategory = new System.Windows.Forms.Label();
         this.cmbCategory = new System.Windows.Forms.ComboBox();
+        this.btnBold = new System.Windows.Forms.Button();
+        this.btnItalic = new System.Windows.Forms.Button();
+        this.btnUnderline = new System.Windows.Forms.Button();
+        this.btnColor = new System.Windows.Forms.Button();
         this.rtbContent = new System.Windows.Forms.RichTextBox();
         this.lblDates = new System.Windows.Forms.Label();
         this.btnSaveNote = new System.Windows.Forms.Button();
@@ -83,6 +99,7 @@ partial class MainForm
         //
         this.menuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuFile,
+            this.mnuFormat
         });
         this.menuStrip.Location = new System.Drawing.Point(0, 0);
         this.menuStrip.Name = "menuStrip";
@@ -135,6 +152,37 @@ partial class MainForm
         this.mnuExit.Name = "mnuExit";
         this.mnuExit.Text = "Çıkış";
         this.mnuExit.Click += new System.EventHandler(this.mnuExit_Click);
+        //
+        // mnuFormat
+        //
+        this.mnuFormat.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.mnuBold,
+            this.mnuItalic,
+            this.mnuUnderline
+        });
+        this.mnuFormat.Name = "mnuFormat";
+        this.mnuFormat.Text = "&Biçim";
+        //
+        // mnuBold
+        //
+        this.mnuBold.Name = "mnuBold";
+        this.mnuBold.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.B)));
+        this.mnuBold.Text = "Kalın";
+        this.mnuBold.Click += new System.EventHandler(this.btnBold_Click);
+        //
+        // mnuItalic
+        //
+        this.mnuItalic.Name = "mnuItalic";
+        this.mnuItalic.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.I)));
+        this.mnuItalic.Text = "İtalik";
+        this.mnuItalic.Click += new System.EventHandler(this.btnItalic_Click);
+        //
+        // mnuUnderline
+        //
+        this.mnuUnderline.Name = "mnuUnderline";
+        this.mnuUnderline.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.U)));
+        this.mnuUnderline.Text = "Altı Çizili";
+        this.mnuUnderline.Click += new System.EventHandler(this.btnUnderline_Click);
         //
         // lblSearch
         //
@@ -241,12 +289,59 @@ partial class MainForm
         this.cmbCategory.TabIndex = 11;
         this.cmbCategory.TextChanged += new System.EventHandler(this.Editor_TextChanged);
         //
+        // btnBold
+        //
+        this.btnBold.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+        this.btnBold.Location = new System.Drawing.Point(308, 88);
+        this.btnBold.Name = "btnBold";
+        this.btnBold.Size = new System.Drawing.Size(34, 28);
+        this.btnBold.TabIndex = 12;
+        this.btnBold.TabStop = false;
+        this.btnBold.Text = "K";
+        this.btnBold.UseVisualStyleBackColor = true;
+        this.btnBold.Click += new System.EventHandler(this.btnBold_Click);
+        //
+        // btnItalic
+        //
+        this.btnItalic.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Italic);
+        this.btnItalic.Location = new System.Drawing.Point(346, 88);
+        this.btnItalic.Name = "btnItalic";
+        this.btnItalic.Size = new System.Drawing.Size(34, 28);
+        this.btnItalic.TabIndex = 13;
+        this.btnItalic.TabStop = false;
+        this.btnItalic.Text = "İ";
+        this.btnItalic.UseVisualStyleBackColor = true;
+        this.btnItalic.Click += new System.EventHandler(this.btnItalic_Click);
+        //
+        // btnUnderline
+        //
+        this.btnUnderline.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Underline);
+        this.btnUnderline.Location = new System.Drawing.Point(384, 88);
+        this.btnUnderline.Name = "btnUnderline";
+        this.btnUnderline.Size = new System.Drawing.Size(34, 28);
+        this.btnUnderline.TabIndex = 14;
+        this.btnUnderline.TabStop = false;
+        this.btnUnderline.Text = "A";
+        this.btnUnderline.UseVisualStyleBackColor = true;
+        this.btnUnderline.Click += new System.EventHandler(this.btnUnderline_Click);
+        //
+        // btnColor
+        //
+        this.btnColor.Location = new System.Drawing.Point(422, 88);
+        this.btnColor.Name = "btnColor";
+        this.btnColor.Size = new System.Drawing.Size(64, 28);
+        this.btnColor.TabIndex = 15;
+        this.btnColor.TabStop = false;
+        this.btnColor.Text = "Renk...";
+        this.btnColor.UseVisualStyleBackColor = true;
+        this.btnColor.Click += new System.EventHandler(this.btnColor_Click);
+        //
         // rtbContent
         //
         this.rtbContent.AcceptsTab = true;
         this.rtbContent.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-        this.rtbContent.Location = new System.Drawing.Point(308, 88);
-        this.rtbContent.Size = new System.Drawing.Size(640, 408);
+        this.rtbContent.Location = new System.Drawing.Point(308, 120);
+        this.rtbContent.Size = new System.Drawing.Size(640, 376);
         this.rtbContent.Name = "rtbContent";
         this.rtbContent.TabIndex = 16;
         this.rtbContent.Text = "";
@@ -329,6 +424,10 @@ partial class MainForm
         this.Controls.Add(this.btnSaveNote);
         this.Controls.Add(this.lblDates);
         this.Controls.Add(this.rtbContent);
+        this.Controls.Add(this.btnColor);
+        this.Controls.Add(this.btnUnderline);
+        this.Controls.Add(this.btnItalic);
+        this.Controls.Add(this.btnBold);
         this.Controls.Add(this.cmbCategory);
         this.Controls.Add(this.lblCategory);
         this.Controls.Add(this.txtTitle);

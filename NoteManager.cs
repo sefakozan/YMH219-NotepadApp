@@ -18,18 +18,19 @@ public class NoteManager
         _notes.AddRange(notes);
     }
 
-    public Note Add(string title, string content, string? category = null)
+    public Note Add(string title, string content, string? category = null, string? richContent = null)
     {
         ValidateTitle(title);
 
         var note = new Note(title.Trim(), content);
         note.Category = NormalizeCategory(category);
+        note.RichContent = richContent;
         _notes.Add(note);
         return note;
     }
 
     /// <summary>Notun alanlarını değiştirir ve düzenleme tarihini günceller.</summary>
-    public void Update(Note note, string title, string content, string? category = null)
+    public void Update(Note note, string title, string content, string? category = null, string? richContent = null)
     {
         ArgumentNullException.ThrowIfNull(note);
         if (!_notes.Contains(note))
@@ -41,6 +42,7 @@ public class NoteManager
         note.Title = title.Trim();
         note.Content = content;
         note.Category = NormalizeCategory(category);
+        note.RichContent = richContent;
         note.UpdatedAt = DateTime.Now;
     }
 

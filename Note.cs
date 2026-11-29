@@ -30,6 +30,11 @@ public class Note
     /// <summary>Notun düz metin içeriği (arama ve .txt dışa aktarma bu alanı kullanır).</summary>
     public string Content { get; set; } = string.Empty;
 
+    /// <summary>
+    /// Biçimlendirilmiş içerik (RTF). Boşsa not, <see cref="Content"/> ile düz metin olarak gösterilir.
+    /// </summary>
+    public string? RichContent { get; set; }
+
     public string Category { get; set; } = DefaultCategory;
 
     public DateTime CreatedAt { get; set; } = DateTime.Now;
