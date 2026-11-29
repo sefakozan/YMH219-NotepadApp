@@ -9,6 +9,8 @@ partial class MainForm
     private System.Windows.Forms.ToolStripMenuItem mnuNew;
     private System.Windows.Forms.ToolStripMenuItem mnuSaveFile;
     private System.Windows.Forms.ToolStripMenuItem mnuReload;
+    private System.Windows.Forms.ToolStripSeparator mnuSeparator1;
+    private System.Windows.Forms.ToolStripMenuItem mnuExport;
     private System.Windows.Forms.ToolStripSeparator mnuSeparator2;
     private System.Windows.Forms.ToolStripMenuItem mnuExit;
 
@@ -21,6 +23,7 @@ partial class MainForm
     private System.Windows.Forms.RichTextBox rtbContent;
     private System.Windows.Forms.Label lblDates;
     private System.Windows.Forms.Button btnSaveNote;
+    private System.Windows.Forms.Button btnExport;
 
     private System.Windows.Forms.StatusStrip statusStrip;
     private System.Windows.Forms.ToolStripStatusLabel lblStatus;
@@ -42,6 +45,8 @@ partial class MainForm
         this.mnuNew = new System.Windows.Forms.ToolStripMenuItem();
         this.mnuSaveFile = new System.Windows.Forms.ToolStripMenuItem();
         this.mnuReload = new System.Windows.Forms.ToolStripMenuItem();
+        this.mnuSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+        this.mnuExport = new System.Windows.Forms.ToolStripMenuItem();
         this.mnuSeparator2 = new System.Windows.Forms.ToolStripSeparator();
         this.mnuExit = new System.Windows.Forms.ToolStripMenuItem();
         this.lstNotes = new System.Windows.Forms.ListBox();
@@ -52,6 +57,7 @@ partial class MainForm
         this.rtbContent = new System.Windows.Forms.RichTextBox();
         this.lblDates = new System.Windows.Forms.Label();
         this.btnSaveNote = new System.Windows.Forms.Button();
+        this.btnExport = new System.Windows.Forms.Button();
         this.statusStrip = new System.Windows.Forms.StatusStrip();
         this.lblStatus = new System.Windows.Forms.ToolStripStatusLabel();
         this.lblCount = new System.Windows.Forms.ToolStripStatusLabel();
@@ -75,6 +81,8 @@ partial class MainForm
             this.mnuNew,
             this.mnuSaveFile,
             this.mnuReload,
+            this.mnuSeparator1,
+            this.mnuExport,
             this.mnuSeparator2,
             this.mnuExit
         });
@@ -100,6 +108,13 @@ partial class MainForm
         this.mnuReload.Name = "mnuReload";
         this.mnuReload.Text = "Dosyadan Yeniden Yükle";
         this.mnuReload.Click += new System.EventHandler(this.mnuReload_Click);
+        //
+        // mnuExport
+        //
+        this.mnuExport.Name = "mnuExport";
+        this.mnuExport.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.E)));
+        this.mnuExport.Text = "Notu .txt Olarak Dışa Aktar...";
+        this.mnuExport.Click += new System.EventHandler(this.btnExport_Click);
         //
         // mnuExit
         //
@@ -188,6 +203,16 @@ partial class MainForm
         this.btnSaveNote.UseVisualStyleBackColor = true;
         this.btnSaveNote.Click += new System.EventHandler(this.btnSaveNote_Click);
         //
+        // btnExport
+        //
+        this.btnExport.Location = new System.Drawing.Point(466, 528);
+        this.btnExport.Name = "btnExport";
+        this.btnExport.Size = new System.Drawing.Size(150, 32);
+        this.btnExport.TabIndex = 19;
+        this.btnExport.Text = ".txt Olarak Dışa Aktar";
+        this.btnExport.UseVisualStyleBackColor = true;
+        this.btnExport.Click += new System.EventHandler(this.btnExport_Click);
+        //
         // statusStrip
         //
         this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -217,6 +242,7 @@ partial class MainForm
         this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         this.ClientSize = new System.Drawing.Size(960, 590);
+        this.Controls.Add(this.btnExport);
         this.Controls.Add(this.btnSaveNote);
         this.Controls.Add(this.lblDates);
         this.Controls.Add(this.rtbContent);

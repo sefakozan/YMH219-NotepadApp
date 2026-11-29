@@ -337,6 +337,47 @@ public partial class MainForm : Form
         AfterNotesChanged($"\"{title}\" silindi.");
     }
 
+    private void btnExport_Click(object? sender, EventArgs e)
+    {
+        if (_current == null && !_editorDirty)
+        {
+            MessageBox.Show(this, "Dışa aktarmak için listeden bir not seçin.", "Bilgi",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        // Ekranda görünen son hâlin dışa aktarılması için önce değişiklikler uygulanır.
+        if (_editorDirty && !ApplyEditor())
+        {
+            return;
+        }
+
+        Note note = _current!;
+        using var dialog = new SaveFileDialog
+        {
+            Title = "Notu .txt olarak dışa aktar",
+            Filter = "Metin dosyası (*.txt)|*.txt",
+            DefaultExt = "txt",
+            AddExtension = true,
+            FileName = TextExporter.SuggestFileName(note)
+        };
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+
+        try
+        {
+            TextExporter.Export(note, dialog.FileName);
+            SetStatus("Not dışa aktarıldı: " + dialog.FileName);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            MessageBox.Show(this, "Dosya yazılamadı: " + ex.Message, "Dışa Aktarma Hatası",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
     // ------------------------------------------------------------------
     // Menü
     // ------------------------------------------------------------------
