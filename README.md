@@ -1,11 +1,13 @@
-# YMH219 · Not Defteri Uygulaması
+# NotepadApp — Kalıcı Not Defteri (Dosya İşlemleri ve JSON)
+
+**YMH219 Nesne Tabanlı Programlama  ·  6. Ödev  ·  C# / .NET 8  ·  Windows Forms**
 
 Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi (6. Ödev) kapsamında geliştirilmiş,
 notları bilgisayarda **kalıcı olarak** saklayan bir Windows Forms not defteri uygulamasıdır.
 Notlar `System.Text.Json` ile **JSON** dosyasına serileştirilir ve uygulama her açıldığında
 otomatik olarak geri yüklenir; uygulama kapatılıp açılsa bile notlar korunur.
 
-## Kullanılan Teknoloji / NuGet Paketleri
+## Kullanılan Teknolojiler ve NuGet Paketleri
 
 - C# / .NET 8 (`net8.0-windows`)
 - Windows Forms (`ListBox`, `TextBox`, `ComboBox`, `RichTextBox`, `MenuStrip`, `StatusStrip`)
@@ -14,7 +16,7 @@ otomatik olarak geri yüklenir; uygulama kapatılıp açılsa bile notlar korunu
 
 > Harici bir NuGet paketi kullanılmamıştır; `System.Text.Json` .NET ile birlikte gelir.
 
-## Kurulum ve Çalıştırma Adımları
+## Kurulum ve Çalıştırma
 
 1. Depoyu klonlayın:
    ```bash
@@ -35,7 +37,7 @@ Notlar şu dosyada saklanır:
 %APPDATA%\YMH219-NotepadApp\notes.json
 ```
 
-## Uygulamanın Temel Özellikleri
+## Temel Özellikler
 
 **Not işlemleri**
 - Başlık ve içerikten oluşan not **ekleme, listeleme, düzenleme ve silme**.
@@ -98,7 +100,7 @@ Notlar şu dosyada saklanır:
 |---|---|
 | ![Biçimlendirme](screenshots/notepad.png) | ![Kategori filtresi](screenshots/kategori.png) |
 
-## Bilinen Sınırlamalar / Geliştirme Notları
+## Bilinen Sınırlamalar ve Geliştirme Notları
 
 - Uygulama Windows Forms kullandığı için yalnızca Windows üzerinde çalışır.
 - Tüm notlar tek bir JSON dosyasında tutulur; çok sayıda ve uzun notta her kayıtta dosyanın tamamı yeniden yazılır.
